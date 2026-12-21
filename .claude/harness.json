@@ -1,0 +1,80 @@
+{
+  "language": "ko",
+  "baseBranch": "dev",
+  "protectedBranches": [
+    "dev",
+    "main"
+  ],
+  "types": {
+    "feat": {
+      "label": "Feat",
+      "template": "feat"
+    },
+    "fix": {
+      "label": "Fix",
+      "template": "fix"
+    },
+    "hotfix": {
+      "label": "HotFix",
+      "template": "hotfix"
+    },
+    "refactor": {
+      "label": "Refactor",
+      "template": "refactor"
+    },
+    "docs": {
+      "label": "Docs",
+      "template": "docs"
+    },
+    "test": {
+      "label": "Test",
+      "template": "feat"
+    },
+    "cicd": {
+      "label": "CICD",
+      "template": "feat"
+    },
+    "chore": {
+      "label": "Chore",
+      "template": "feat"
+    },
+    "analysis": {
+      "label": "Analysis",
+      "template": "feat"
+    }
+  },
+  "attribution": "",
+  "plans": {
+    "dir": ".claude/resources/plans",
+    "file": "PLAN-{issue}.md",
+    "tracked": false
+  },
+  "test": {
+    "command": "./gradlew test",
+    "filterArg": "--tests",
+    "resultsDir": "build/test-results/test",
+    "requiresDocker": true
+  },
+  "reviewBot": "coderabbitai[bot]",
+  "perf": {
+    "db": "postgresql",
+    "loadTool": "k6"
+  },
+  "pipeline": {
+    "stages": [
+      "open-issue",
+      "write-plan",
+      "implement",
+      "write-test",
+      "commit-push",
+      "open-pr",
+      "review-feedback"
+    ],
+    "gates": {
+      "issue": false,
+      "plan": true,
+      "commit": false,
+      "pr": false
+    }
+  }
+}
