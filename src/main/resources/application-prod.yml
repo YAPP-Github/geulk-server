@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+# Swagger는 dev에서만 공개한다
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
