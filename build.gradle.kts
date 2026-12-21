@@ -60,13 +60,16 @@ tasks.register<Test>("integrationTest") {
 
 spotless {
 	java {
-		googleJavaFormat()
+		// Gradle을 띄우는 JDK에 따라 기본 버전이 달라져(17이면 1.x, 21이면 2.x) 로컬과 CI 포맷이 어긋나지 않게 고정한다
+		googleJavaFormat("1.28.0")
 		removeUnusedImports()
 	}
 }
 
-// 클론 후 첫 빌드 때 .githooks를 훅 경로로 잡는다. git이 없는 환경(소스 압축본 등)에서는 무시한다
+// 클론 후 첫 빌드 때 .githooks를 훅 경로로 잡는다. 저장소가 아닌 곳(Docker 빌드, 소스 압축본)에서는 건너뛴다
+val isGitRepository = file(".git").exists()
 val installGitHooks = tasks.register<Exec>("installGitHooks") {
+	onlyIf { isGitRepository }
 	commandLine("git", "config", "core.hooksPath", ".githooks")
 	isIgnoreExitValue = true
 }
