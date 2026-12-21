@@ -16,15 +16,15 @@
     },
     "hotfix": {
       "label": "HotFix",
-      "template": "hotfix"
+      "template": "fix"
     },
     "refactor": {
       "label": "Refactor",
-      "template": "refactor"
+      "template": "feat"
     },
     "docs": {
       "label": "Docs",
-      "template": "docs"
+      "template": "feat"
     },
     "test": {
       "label": "Test",
@@ -53,7 +53,7 @@
     "command": "./gradlew test",
     "filterArg": "--tests",
     "resultsDir": "build/test-results/test",
-    "requiresDocker": true
+    "requiresDocker": false
   },
   "reviewBot": "coderabbitai[bot]",
   "perf": {

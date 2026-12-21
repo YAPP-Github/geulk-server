@@ -13,7 +13,8 @@
 
 ```bash
 ./gradlew build -x test                # 컴파일, 포맷 검사 (테스트 제외)
-.claude/scripts/harness run-tests      # 단위 테스트 (Docker 확인, 결과 집계)
+.claude/scripts/harness run-tests      # 단위 테스트 (결과 집계)
+./gradlew integrationTest              # 통합 테스트 (Docker 필요)
 ./gradlew bootTestRun                  # 로컬 실행 (Testcontainers로 PostgreSQL을 띄운다)
 ```
 
@@ -54,5 +55,5 @@
 
 - 설정: `.claude/harness.json`, CLI: `.claude/scripts/harness`, 실행 기록: `.claude/.state/` (커밋하지 않음)
 - 작업 흐름: open-issue → write-plan → implement → write-test → commit-push → open-pr → review-feedback. `/dev-pipeline`이 산출물을 보고 현재 단계부터 이어서 진행한다
-- 테스트는 `harness run-tests`로만 실행한다. 빌드 도구로 직접 돌리면 훅이 막는다
+- 단위 테스트는 `harness run-tests`로만 실행한다. 빌드 도구로 직접 돌리면 훅이 막는다. 통합 테스트는 `./gradlew integrationTest`로 돌린다
 - 하네스 업데이트는 `/update-harness`로 한다. 새 버전이 나오면 세션 시작 때 알려준다. 프로젝트에서 고친 파일은 업데이트 때 병합된다
