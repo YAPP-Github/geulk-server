@@ -76,5 +76,12 @@
       "commit": false,
       "pr": false
     }
-  }
+  },
+  "prSections": [
+    "관련 이슈",
+    "변경 내용",
+    "테스트 방법",
+    "리뷰 포인트"
+  ],
+  "prTemplate": ".github/PULL_REQUEST_TEMPLATE.md"
 }
