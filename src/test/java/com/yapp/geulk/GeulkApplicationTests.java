@@ -10,8 +10,6 @@ import org.springframework.context.annotation.Import;
 @SpringBootTest
 class GeulkApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
-
+  @Test
+  void contextLoads() {}
 }

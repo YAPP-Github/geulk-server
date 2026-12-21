@@ -2,6 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "4.2.1"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "com.yapp"
@@ -55,4 +56,21 @@ tasks.register<Test>("integrationTest") {
 	classpath = sourceSets.test.get().runtimeClasspath
 	useJUnitPlatform { includeTags("integration") }
 	shouldRunAfter(tasks.test)
+}
+
+spotless {
+	java {
+		googleJavaFormat()
+		removeUnusedImports()
+	}
+}
+
+// 클론 후 첫 빌드 때 .githooks를 훅 경로로 잡는다. git이 없는 환경(소스 압축본 등)에서는 무시한다
+val installGitHooks = tasks.register<Exec>("installGitHooks") {
+	commandLine("git", "config", "core.hooksPath", ".githooks")
+	isIgnoreExitValue = true
+}
+
+tasks.compileJava {
+	dependsOn(installGitHooks)
 }
