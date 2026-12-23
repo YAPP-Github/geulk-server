@@ -4,7 +4,7 @@
 
 ## 기술 스택
 
-- Java 21 / Spring Boot 4.2.1 / Gradle Kotlin DSL
+- Java 21 / Spring Boot 4.2.1 / Gradle Groovy DSL
 - PostgreSQL + Flyway (`src/main/resources/db/migration`)
 - Spring Data JPA, Bean Validation, springdoc, Lombok
 - 테스트: JUnit 5, Testcontainers(PostgreSQL)
