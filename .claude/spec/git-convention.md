@@ -26,8 +26,9 @@ description: 커밋 메시지, 브랜치 이름, 브랜치 전략 규칙. commit
 
 ## 브랜치
 
-- 전략: `main`(배포) ← `dev` ← 작업 브랜치. 작업 브랜치는 `dev`에서 따고 `dev`로 PR을 연다
+- 전략(1차 배포 전): `main` ← 작업 브랜치. 작업 브랜치는 `main`에서 따고 `main`으로 PR을 연다
+- 전략(1차 배포 후): `main`(배포) ← `dev` ← 작업 브랜치. 이때 `dev`를 만들고 하네스 `baseBranch`를 `dev`로 바꾼다
 - 보호 브랜치: `main`, `dev`. 직접 push하지 않는다
 - 이름: `{type}/{이슈번호}-{slug}` (예: `feat/12-create-room`). slug는 영문 소문자 kebab-case
-- 작업 브랜치 → `dev`는 squash merge, `dev` → `main`은 merge commit만 쓴다. `main`까지 squash하면 두 브랜치 이력이 갈라져 다음 릴리스 PR에서 충돌이 날 수 있다
+- 작업 브랜치는 squash merge로 합친다. 1차 배포 후 `dev` → `main`은 merge commit만 쓴다. 여기까지 squash하면 두 브랜치 이력이 갈라져 다음 릴리스 PR에서 충돌이 날 수 있다
 - 머지된 작업 브랜치는 자동으로 지워진다

@@ -1,6 +1,6 @@
 {
   "language": "ko",
-  "baseBranch": "dev",
+  "baseBranch": "main",
   "protectedBranches": [
     "dev",
     "main"
