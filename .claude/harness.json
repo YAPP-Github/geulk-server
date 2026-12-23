@@ -56,10 +56,6 @@
     "requiresDocker": false
   },
   "reviewBot": "coderabbitai[bot]",
-  "perf": {
-    "db": "postgresql",
-    "loadTool": "k6"
-  },
   "pipeline": {
     "stages": [
       "open-issue",
